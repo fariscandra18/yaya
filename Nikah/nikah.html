@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Astry & Faris</title>
+    
+    <!-- Google Fonts: Great Vibes (Script), Cinzel (Serif), Montserrat (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (TEMA BIRU CREAM) --- */
+        :root {
+            --primary-color: #1A4D8C; /* Royal Blue */
+            --secondary-color: #FAF9F6; /* Off White / Cream */
+            --accent-color: #D4AF37; /* Gold (Kontras dengan Biru) */
+            --text-dark: #2c3e50;
+            --text-light: #5c6b7f;
+            
+            /* Font Families */
+            --font-main: 'Montserrat', sans-serif;
+            --font-heading: 'Cinzel', serif;
+            --font-script: 'Great Vibes', 'cursive';
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .text-center { text-align: center; }
+        .gold-text { color: var(--accent-color); }
+        .script-font { font-family: var(--font-script); font-weight: 400; }
+
+        /* --- COVER / OVERLAY (Halaman Depan) --- */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            /* Filter biru pada gambar cover agar menyatu dengan tema */
+            background: linear-gradient(rgba(26, 77, 140, 0.6), rgba(26, 77, 140, 0.6)), url('https://picsum.photos/seed/weddingblue/800/1200.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+        }
+
+        #cover.open {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-content h2 {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #E0E0E0; /* Sedikit lebih gelap dari putih murni agar kontras */
+            margin-bottom: 1rem;
+            font-family: var(--font-main);
+        }
+
+        /* Font Nama di Cover */
+        .cover-content h1 {
+            font-family: var(--font-script);
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-content p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn-open {
+            padding: 12px 35px;
+            background-color: var(--accent-color); /* Tombol Emas */
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-family: var(--font-main);
+        }
+
+        .btn-open:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- MUSIC CONTROL --- */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(26, 77, 140, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .music-control.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        section {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .bismillah {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .couple-names {
+            font-family: var(--font-script);
+            font-size: 4.5rem;
+            line-height: 1.2;
+            margin: 20px 0;
+            color: var(--primary-color);
+        }
+
+        .dear-text {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* --- AYAT SECTION --- */
+        #ayat {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(26, 77, 140, 0.08);
+            text-align: center;
+            margin: 40px auto;
+            padding: 40px;
+            border-top: 5px solid var(--accent-color);
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        /* --- COUPLE SECTION --- */
+        .couple-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .person {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        .person h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .person p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .person .parents {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .and-symbol {
+            font-family: var(--font-script);
+            font-size: 4rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- EVENT SECTION --- */
+        .event-card {
+            background: white;
+            border: 1px solid rgba(26, 77, 140, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Border Biru Tipis */
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .event-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .event-detail {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .event-detail i {
+            color: var(--accent-color);
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .btn-map {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-map:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(26, 77, 140, 0.3);
+        }
+
+        /* --- COUNTDOWN --- */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .timer-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 70px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(26, 77, 140, 0.2);
+        }
+
+        .timer-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: var(--font-heading);
+        }
+
+        .timer-box small {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-family: var(--font-main);
+        }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.03);
+            filter: brightness(90%);
+        }
+
+        /* --- RSVP --- */
+        .rsvp-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-main);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            background-color: #133663; /* Darker Blue */
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        footer h2 {
+            font-family: var(--font-script);
+            color: white;
+            font-size: 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* --- ANIMATIONS --- */
+        .aos-init {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .couple-names { font-size: 3rem; }
+            #cover { background-size: cover; background-position: center; }
+            .cover-content h1 { font-size: 3rem; }
+            .and-symbol { margin: 20px 0; font-size: 3rem; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- <img src="img/bg-prewed.jpg" style="opacity: 80%; size: 0vmax;" alt="bg"> -->
+    <!-- AUDIO ELEMENT (Beautiful in White) -->
+    <audio id="bg-music" loop>
+        <source src="audio/music.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    <!-- Catatan: Ganti src dengan file mp3 asli jika sudah punya -->
+
+    <!-- MUSIC CONTROL BUTTON -->
+    <div class="music-control" id="music-btn" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- COVER / OPENING -->
+    <div id="cover">
+        <div class="cover-content">
+            <h2>The Wedding of</h2>
+            <h1 class="script-font">Astry & Faris</h1>
+            <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <h3 id="guest-name" style="font-size: 1.5rem; margin-bottom: 25px; color: white; text-shadow: 1px 1px 2px black; font-family: var(--font-heading);">Tamu Undangan</h3>
+            
+            <button class="btn-open" id="open-invitation">
+                <i class="fas fa-envelope-open-text"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="aos-init">
+            <div class="bismillah">Bismillah</div>
+            <p style="color: var(--text-light);">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan</p>
+            
+            <div class="couple-names script-font">
+                Astry <span class="gold-text">&</span> Faris
+            </div>
+            
+            <p style="font-weight: 600; font-family: var(--font-heading); letter-spacing: 1px;">Jumat, 16 Oktober 2026</p>
+            
+            <br>
+            <div style="color: var(--primary-color); font-size: 2rem;">
+                <i class="fas fa-quote-left"></i> <i class="fas fa-quote-right"></i>
+            </div>
+        </section>
+
+        <!-- QUOTE SECTION -->
+        <section id="ayat" class="aos-init">
+            <p style="font-size: 1.1rem;">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+            </p>
+            <br>
+            <strong style="color: var(--primary-color); font-family: var(--font-heading);">(QS. Ar-Rum: 21)</strong>
+        </section>
+
+        <!-- COUPLE PROFILE -->
+        <section id="couple" class="aos-init">
+            <h2 class="text-center" style="margin-bottom: 5px;">Mempelai</h2>
+            <p class="text-center" style="margin-bottom: 40px; color: var(--text-light);">Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+
+            <div class="couple-wrapper">
+                <!-- Pria -->
+                <div class="person">
+                    <div class="photo-frame">
+                        <img src="img/faris.jpg" alt="Faris">
+                    </div>
+                    <h3>Faris Candra, S.Kom</h3>
+                    <p>Putra Kedua</p>
+                    <p class="parents">Bpk. Solihin & Ibu Cariyah</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="color: var(--primary-color); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <br><div class="and-symbol">&</div><br>
+
+                <!-- Wanita -->
+                <div class="person">
+                    <div class="photo-frame">
+                        <img src="img/astry1.png" alt="Astry">
+                    </div>
+                    <h3>Astry Destya Waluyan, S.Farm</h3>
+                    <p>Putri Ketiga</p>
+                    <p class="parents">Bpk. Waluyo & Ibu Ratna Sari</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="color: var(--primary-color); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT DETAILS -->
+        <section id="event" class="aos-init">
+            <h2 class="text-center" style="font-family: var(--font-heading);">Rangkaian Acara</h2>
+            
+            <!-- Akad -->
+            <div class="event-card">
+                <h3 class="event-title">Akad Nikah</h3>
+                <div class="event-detail">
+                    <i class="far fa-calendar-alt"></i> Jumat, 16 Oktober 2026
+                </div>
+                <div class="event-detail">
+                    <i class="far fa-clock"></i> 08:00 WIB - 10:00 WIB
+                </div>
+                <div class="event-detail">
+                    <i class="fas fa-map-marker-alt"></i> Masjid Ramlie Musofa
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 10px;">Blok I / 10, Jl. Danau Sunter Selatan No.12C - 14A, RT.13/RW.16, Sunter Agung, Kec. Tj. Priok, Jkt Utara, Daerah Khusus Ibukota Jakarta 14350</p>
+                <a href="https://maps.app.goo.gl/nLfLe4GSoJRyWVaC6" target="_blank" class="btn-map">Lihat Lokasi</a>
+            </div>
+            
+
+            <!-- Resepsi -->
+            <!-- <div class="event-card">
+                <h3 class="event-title">Resepsi</h3>
+                <div class="event-detail">
+                    <i class="far fa-calendar-alt"></i> Jumat, 28 Desember 2024
+                </div>
+                <div class="event-detail">
+                    <i class="far fa-clock"></i> 11:00 WIB - 14:00 WIB
+                </div>
+                <div class="event-detail">
+                    <i class="fas fa-map-marker-alt"></i> Ballroom Hotel Horizon
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 10px;">Jl. KH. Noer Ali, Bekasi Selatan</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-map">Lihat Lokasi</a>
+            </div> -->
+
+            <!-- Countdown -->
+            <div id="countdown">
+                <div class="timer-box"><span id="days">00</span><small>Hari</small></div>
+                <div class="timer-box"><span id="hours">00</span><small>Jam</small></div>
+                <div class="timer-box"><span id="minutes">00</span><small>Menit</small></div>
+                <div class="timer-box"><span id="seconds">00</small>Detik</small></div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="aos-init">
+            <h2 class="text-center script-font" style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color);">Galeri Foto</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="img/1.jpg" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="img/2.jpg" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="img/3.jpg" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="img/4.jpg" alt="Gallery 4"></div>
+                <div class="gallery-item"><img src="img/5.jpg" alt="Gallery 5"></div>
+                <!-- <div class="gallery-item"><img src="img/6.jpg" alt="Gallery 6"></div> -->
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section id="rsvp" class="aos-init">
+            <h2 class="text-center script-font" style="font-size: 2.5rem; margin-bottom: 10px;">Konfirmasi Kehadiran</h2>
+            <p class="text-center" style="margin-bottom: 20px; color: var(--text-light);">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            
+            <div class="rsvp-form">
+                <form id="weddingForm" onsubmit="handleRSVP(event)">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" class="form-control" placeholder="Masukkan Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Konfirmasi Kehadiran</label>
+                        <select id="attendance" class="form-control">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                            <option value="Masih Ragu">Masih Ragu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Jumlah Tamu</label>
+                        <select id="guests" class="form-control">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Ucapan & Doa</label>
+                        <textarea id="message" rows="4" class="form-control" placeholder="Tulis ucapan selamat..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- GIFT SECTION (Angpao Digital) -->
+        <section id="gift" class="aos-init text-center">
+            <h2 class="script-font" style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color);">Wedding Gift</h2>
+            <p style="margin-bottom: 20px; color: var(--text-light);">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+            
+            <div style="background: white; padding: 30px; border-radius: 15px; display: inline-block; border: 1px solid #ddd; max-width: 350px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 1.2rem; margin-bottom: 10px; font-family: var(--font-heading);">BCA</h3>
+                <p style="font-size: 1.2rem; letter-spacing: 2px; font-weight: bold; color: var(--primary-color);">123 456 7890</p>
+                <p style="font-size: 0.9rem;">a.n Astry Destya Waluyan</p>
+                <button onclick="copyToClipboard('1234567890')" style="margin-top: 15px; background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 0.9rem;">
+                    <i class="far fa-copy"></i> Salin No. Rek
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2 class="script-font">Astry & Faris</h2>
+        <p>Terima kasih atas doa dan restu Anda</p>
+        <br>
+        <p style="font-size: 0.7rem; font-family: var(--font-main);">&copy; 2026 Wedding Invitation. Faris Candra & Astry Destya Waluyan.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. URL PARAMETER LOGIC
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dearGuest = urlParams.get('dear');
+            
+            if (dearGuest) {
+                document.getElementById('guest-name').innerText = dearGuest;
+            }
+        });
+
+        // 2. OPEN INVITATION & MUSIC
+        const cover = document.getElementById('cover');
+        const openBtn = document.getElementById('open-invitation');
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        openBtn.addEventListener('click', () => {
+            cover.classList.add('open');
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+            }).catch(error => {
+                console.log("Autoplay prevented by browser policy until interaction.");
+            });
+            document.body.style.overflow = 'auto';
+            
+            // Trigger animasi hero
+            setTimeout(() => {
+                document.getElementById('hero').classList.add('aos-animate');
+            }, 500);
+        });
+
+        // 3. TOGGLE MUSIC
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                music.play();
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 4. COUNTDOWN TIMER
+        const weddingDate = new Date(2024, 11, 28, 8, 0, 0).getTime(); // 28 Des 2024
+
+        const countdownTimer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById("countdown").innerHTML = "<h3>Acara Telah Dimulai!</h3>";
+            }
+        }, 1000);
+
+        // 5. SCROLL ANIMATION
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.aos-init').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 6. RSVP HANDLER
+        function handleRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Terima kasih ${name}! Konfirmasi kehadiran Anda telah kami terima.`);
+            e.target.reset();
+        }
+
+        // 7. COPY REKENING
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Nomor rekening berhasil disalin!");
+            }, (err) => {
+                console.error('Gagal menyalin: ', err);
+            });
+        }
+
+        document.body.style.overflow = 'hidden';
+    </script>
+</body>
+</html>
+```
